@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Team overview</p>
+          <h1>Project Pulse</h1>
+        </div>
+        <div class="dashboard-summary" aria-label="Project summary">
+          <span id="project-count">0</span>
+          <span>active projects</span>
+        </div>
+      </header>
+
+      <section aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Current work</p>
+            <h2 id="projects-heading">Project portfolio</h2>
+          </div>
+        </div>
+        <div id="project-list" class="project-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script>
+      async function loadProjects() {
+        const projectList = document.querySelector("#project-list");
+        const projectCount = document.querySelector("#project-count");
+
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) {
+            throw new Error(`Unable to load project data (${response.status})`);
+          }
+
+          const data = await response.json();
+          const projects = Array.isArray(data.projects) ? data.projects : [];
+          projectCount.textContent = String(projects.length);
+
+          if (projects.length === 0) {
+            projectList.innerHTML = '<p class="empty-state">No active projects to show.</p>';
+            return;
+          }
+
+          projectList.replaceChildren(
+            ...projects.map((project) => {
+              const card = document.createElement("article");
+              card.className = "project-card";
+
+              const status = document.createElement("span");
+              status.className = `status-badge status-${String(project.status).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+              status.textContent = project.status;
+
+              const priority = document.createElement("span");
+              priority.className = `priority priority-${String(project.priority).toLowerCase()}`;
+              priority.textContent = `${project.priority} priority`;
+
+              const name = document.createElement("h3");
+              name.textContent = project.name;
+
+              const owner = document.createElement("p");
+              owner.className = "project-owner";
+              owner.innerHTML = `<span>Owner</span>${project.owner}`;
+
+              const activity = document.createElement("p");
+              activity.className = "project-activity";
+              activity.innerHTML = `<span>Recent activity</span>${project.recentActivity}`;
+
+              const cardFooter = document.createElement("div");
+              cardFooter.className = "project-card-footer";
+              cardFooter.append(status, priority);
+
+              card.append(cardFooter, name, owner, activity);
+              return card;
+            }),
+          );
+        } catch (error) {
+          projectCount.textContent = "0";
+          projectList.innerHTML = '<p class="empty-state">Project data could not be loaded.</p>';
+          console.error(error);
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>

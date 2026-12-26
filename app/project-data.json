@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "name": "Website Refresh",
+      "owner": "Maya Chen",
+      "status": "On Track",
+      "recentActivity": "Homepage prototype approved",
+      "priority": "High"
+    },
+    {
+      "name": "Mobile App Launch",
+      "owner": "Jordan Lee",
+      "status": "In Progress",
+      "recentActivity": "Beta testing started",
+      "priority": "High"
+    },
+    {
+      "name": "Analytics Dashboard",
+      "owner": "Priya Nair",
+      "status": "At Risk",
+      "recentActivity": "Waiting on data pipeline review",
+      "priority": "Medium"
+    },
+    {
+      "name": "Developer Portal",
+      "owner": "Alex Rivera",
+      "status": "In Progress",
+      "recentActivity": "Authentication docs published",
+      "priority": "Medium"
+    },
+    {
+      "name": "Customer Feedback Hub",
+      "owner": "Sam Walker",
+      "status": "On Track",
+      "recentActivity": "Interview synthesis completed",
+      "priority": "Low"
+    },
+    {
+      "name": "Release Automation",
+      "owner": "Theo Martin",
+      "status": "Blocked",
+      "recentActivity": "Production credentials pending",
+      "priority": "High"
+    }
+  ]
+}
